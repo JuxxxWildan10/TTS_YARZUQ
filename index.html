@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="M. YARZUQ WILDANI (0402231058)" />
+  <title>TTS Pintar — Teka-Teki Silang 10 Mendatar &amp; 10 Menurun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <span>T</span><span>T</span>
+            <span>S</span><span class="logo-accent">★</span>
+          </div>
+          <div class="brand-text">
+            <h1>TTS Pintar</h1>
+            <p class="brand-sub">10 Soal Mendatar &bull; 10 Soal Menurun</p>
+          </div>
+        </div>
+
+        <div class="theme-controls">
+          <button type="button" id="btn-theme-picker" class="theme-pill" title="Pilih Tema &amp; Paket Soal">
+            <span class="theme-dot"></span>
+            <span id="current-theme-label">Wawasan Nusantara &amp; Budaya</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button type="button" id="btn-next-set" class="set-pill" title="Ganti ke paket soal lain dalam tema ini (minim soal sama)">
+            <span id="current-set-label">Paket 1/3</span>
+            <span aria-hidden="true">⇄</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="hud-stats" role="status" aria-label="Statistik Permainan">
+          <div id="stat-timer-chip" class="stat-chip" title="Sisa Waktu (Hitungan Mundur 15 Menit)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span id="stat-timer" class="mono">15:00</span>
+            <button type="button" id="btn-pause" class="icon-mini" title="Jeda / Lanjutkan Waktu" aria-label="Jeda Waktu">
+              <svg id="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg id="icon-play" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </div>
+
+          <div class="stat-chip" title="Soal Terjawab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span id="stat-progress" class="mono">0/20</span>
+          </div>
+
+          <div class="stat-chip stat-score" title="Skor Permainan">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="stat-score" class="mono">0</span>
+          </div>
+
+          <div class="stat-chip stat-hint" title="Poin Hint Tersisa">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+            <span id="stat-hints" class="mono">10</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="btn-autocheck" class="pill-toggle" aria-pressed="false" title="Cek huruf otomatis saat mengetik">
+            <span class="toggle-dot"></span>
+            <span class="toggle-text">Cek Instan</span>
+          </button>
+
+          <button type="button" id="btn-sound" class="icon-btn" title="Matikan / Nyalakan Suara" aria-label="Suara">
+            <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <button type="button" id="btn-darkmode" class="icon-btn" title="Ubah Mode Gelap / Terang" aria-label="Mode Gelap">
+            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+
+          <button type="button" id="btn-help" class="icon-btn" title="Cara Bermain &amp; Pintasan" aria-label="Cara Bermain">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Strip -->
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left: Active Clue + Board + Action Toolbar + Virtual Keyboard -->
+      <section class="board-section" aria-label="Papan Teka-Teki Silang">
+        <!-- Active Clue Banner -->
+        <div class="active-clue-card">
+          <div class="active-clue-meta">
+            <div class="active-clue-badges">
+              <span id="active-clue-badge" class="clue-dir-badge">1 MENDATAR</span>
+              <span id="active-clue-len" class="clue-len-badge">6 huruf</span>
+            </div>
+            <div class="active-clue-nav">
+              <button type="button" id="btn-prev-clue" class="mini-nav-btn" title="Soal Sebelumnya">‹</button>
+              <button type="button" id="btn-toggle-dir" class="mini-nav-btn dir-btn" title="Tukar Arah Mendatar / Menurun (Spasi / Tab)">⇄ Arah</button>
+              <button type="button" id="btn-next-clue" class="mini-nav-btn" title="Soal Berikutnya (Enter)">›</button>
+            </div>
+          </div>
+          <p id="active-clue-text" class="active-clue-text">Memuat soal...</p>
+        </div>
+
+        <!-- Inline Wrong Answer Alert Banner -->
+        <div id="game-alert" class="game-alert hidden" role="alert" aria-live="assertive">
+          <span class="game-alert-ico" aria-hidden="true">⚠️</span>
+          <span id="game-alert-text" class="game-alert-text"></span>
+          <button type="button" id="btn-close-alert" class="game-alert-close" aria-label="Tutup peringatan">&times;</button>
+        </div>
+
+        <!-- Crossword Grid Stage -->
+        <div class="board-card">
+          <div id="crossword-grid" class="crossword-grid" role="grid" aria-label="Kotak Teka-Teki Silang"></div>
+
+          <!-- Hidden Input for Desktop + Mobile Soft Keyboard -->
+          <input
+            type="text"
+            id="hidden-cell-input"
+            class="sr-input"
+            inputmode="text"
+            autocapitalize="characters"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="Input huruf teka-teki silang"
+          />
+
+          <!-- Pause Overlay -->
+          <div id="pause-overlay" class="pause-overlay hidden">
+            <div class="pause-box">
+              <div class="pause-icon">⏸</div>
+              <h3>Permainan Dijeda</h3>
+              <p>Papan disembunyikan sementara waktu berhenti.</p>
+              <button type="button" id="btn-resume-overlay" class="btn-primary">Lanjutkan Bermain</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar: Hints, Checks, Reset -->
+        <div class="toolbar-card">
+          <div class="toolbar-group" role="group" aria-label="Fitur Hint dan Bantuan">
+            <button type="button" id="btn-hint-letter" class="tool-btn tool-hint" title="Buka 1 huruf pada kotak aktif / kosong di kata ini (Biaya: 1 Hint)">
+              <span class="tool-ico">💡</span>
+              <span>Hint Huruf</span>
+              <span class="cost-tag">-1</span>
+            </button>
+            <button type="button" id="btn-hint-word" class="tool-btn tool-hint" title="Buka seluruh huruf pada kata yang aktif (Biaya: 3 Hint)">
+              <span class="tool-ico">✨</span>
+              <span>Hint Kata</span>
+              <span class="cost-tag">-3</span>
+            </button>
+            <button type="button" id="btn-buy-hint" class="tool-btn tool-bonus hidden" title="Tukar 50 poin skor untuk mendapatkan +2 Hint">
+              <span class="tool-ico">➕</span>
+              <span>+2 Hint (50 Skor)</span>
+            </button>
+          </div>
+
+          <div class="toolbar-group" role="group" aria-label="Periksa dan Kontrol Papan">
+            <button type="button" id="btn-check-word" class="tool-btn tool-check" title="Periksa jawaban kata yang sedang dipilih">
+              <span>✓ Cek Kata</span>
+            </button>
+            <button type="button" id="btn-check-all" class="tool-btn tool-check" title="Periksa seluruh huruf yang sudah terisi di papan">
+              <span>✓✓ Cek Semua</span>
+            </button>
+            <button type="button" id="btn-clear-word" class="tool-btn" title="Kosongkan huruf pada kata aktif (selain huruf terkunci)">
+              <span>⌫ Hapus Kata</span>
+            </button>
+            <button type="button" id="btn-toggle-kb" class="tool-btn" title="Tampilkan / Sembunyikan Keyboard Layar">
+              <span>⌨️ Keyboard</span>
+            </button>
+            <button type="button" id="btn-reveal-all" class="tool-btn tool-warn" title="Tampilkan seluruh kunci jawaban">
+              <span>👁 Solusi</span>
+            </button>
+            <button type="button" id="btn-reset" class="tool-btn tool-danger" title="Mulai ulang permainan tema ini">
+              <span>↺ Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- On-Screen Virtual Keyboard -->
+        <div id="virtual-keyboard" class="virtual-keyboard hidden" aria-label="Keyboard Layar">
+          <div class="kb-row">
+            <button type="button" class="kb-key" data-key="Q">Q</button>
+            <button type="button" class="kb-key" data-key="W">W</button>
+            <button type="button" class="kb-key" data-key="E">E</button>
+            <button type="button" class="kb-key" data-key="R">R</button>
+            <button type="button" class="kb-key" data-key="T">T</button>
+            <button type="button" class="kb-key" data-key="Y">Y</button>
+            <button type="button" class="kb-key" data-key="U">U</button>
+            <button type="button" class="kb-key" data-key="I">I</button>
+            <button type="button" class="kb-key" data-key="O">O</button>
+            <button type="button" class="kb-key" data-key="P">P</button>
+          </div>
+          <div class="kb-row">
+            <button type="button" class="kb-key" data-key="A">A</button>
+            <button type="button" class="kb-key" data-key="S">S</button>
+            <button type="button" class="kb-key" data-key="D">D</button>
+            <button type="button" class="kb-key" data-key="F">F</button>
+            <button type="button" class="kb-key" data-key="G">G</button>
+            <button type="button" class="kb-key" data-key="H">H</button>
+            <button type="button" class="kb-key" data-key="J">J</button>
+            <button type="button" class="kb-key" data-key="K">K</button>
+            <button type="button" class="kb-key" data-key="L">L</button>
+          </div>
+          <div class="kb-row">
+            <button type="button" class="kb-key kb-wide" data-action="dir">⇄</button>
+            <button type="button" class="kb-key" data-key="Z">Z</button>
+            <button type="button" class="kb-key" data-key="X">X</button>
+            <button type="button" class="kb-key" data-key="C">C</button>
+            <button type="button" class="kb-key" data-key="V">V</button>
+            <button type="button" class="kb-key" data-key="B">B</button>
+            <button type="button" class="kb-key" data-key="N">N</button>
+            <button type="button" class="kb-key" data-key="M">M</button>
+            <button type="button" class="kb-key kb-wide" data-action="backspace">⌫</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Clues Panel (10 Mendatar & 10 Menurun) -->
+      <aside class="clues-section" aria-label="Daftar Pertanyaan">
+        <!-- Mobile / Compact Tabs -->
+        <div class="clues-tabs" role="tablist">
+          <button type="button" class="clue-tab active" data-tab="across" role="tab" aria-selected="true">
+            Mendatar <span id="tab-count-across" class="count-pill">0/10</span>
+          </button>
+          <button type="button" class="clue-tab" data-tab="down" role="tab" aria-selected="false">
+            Menurun <span id="tab-count-down" class="count-pill">0/10</span>
+          </button>
+        </div>
+
+        <div class="clues-columns">
+          <div id="panel-across" class="clue-card active-tab">
+            <div class="clue-card-header">
+              <div class="clue-card-title">
+                <span class="dir-arrow">→</span>
+                <h2>Mendatar</h2>
+                <span class="total-tag">10 Soal</span>
+              </div>
+              <span id="solved-across-pill" class="solved-pill">0/10</span>
+            </div>
+            <ul id="list-across" class="clue-list"></ul>
+          </div>
+
+          <div id="panel-down" class="clue-card">
+            <div class="clue-card-header">
+              <div class="clue-card-title">
+                <span class="dir-arrow">↓</span>
+                <h2>Menurun</h2>
+                <span class="total-tag">10 Soal</span>
+              </div>
+              <span id="solved-down-pill" class="solved-pill">0/10</span>
+            </div>
+            <ul id="list-down" class="clue-list"></ul>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Author Identity Footer -->
+    <footer class="app-footer">
+      <div class="footer-identity">
+        <span class="footer-name">M. YARZUQ WILDANI</span>
+        <span class="footer-sep" aria-hidden="true">&bull;</span>
+        <span class="footer-nim mono">NIM 0402231058</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas hidden"></canvas>
+
+  <!-- Modal: Theme Picker -->
+  <div id="modal-themes" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-themes-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-themes-title">Pilih Tema &amp; Paket Soal TTS</h2>
+        <button type="button" class="modal-close" data-close="modal-themes" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="modal-desc">Tersedia <strong>8 tema</strong> dengan masing-masing <strong>3 paket soal berbeda</strong> (total 24 papan). Setiap paket berisi tepat <strong>10 soal Mendatar</strong> &amp; <strong>10 soal Menurun</strong> dengan kata-kata unik agar tidak membosankan.</p>
+      <div id="theme-list" class="theme-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal: How to Play -->
+  <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-help-title">Cara Bermain &amp; Fitur</h2>
+        <button type="button" class="modal-close" data-close="modal-help" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="help-content">
+        <div class="help-block">
+          <h3>Aturan Dasar</h3>
+          <ul>
+            <li>Isi seluruh <strong>10 soal Mendatar</strong> dan <strong>10 soal Menurun</strong> hingga seluruh papan terisi benar.</li>
+            <li>Klik salah satu kotak untuk mulai mengetik; klik ulang kotak persimpangan yang sama untuk menukar arah <strong>Mendatar ↔ Menurun</strong>.</li>
+            <li>Kata yang seluruh hurufnya benar otomatis terkunci, mendapat centang hijau, <strong>+1 Bonus Hint</strong> (jika tanpa bantuan hint), dan kursor otomatis berpindah ke soal berikutnya.</li>
+          </ul>
+        </div>
+        <div class="help-block">
+          <h3>Sistem Hint &amp; Pemeriksaan</h3>
+          <ul>
+            <li><strong>💡 Hint Huruf (-1 Hint):</strong> Membuka 1 huruf pada kotak yang dipilih atau kotak kosong pertama di kata aktif.</li>
+            <li><strong>✨ Hint Kata (-3 Hint):</strong> Membuka seluruh huruf pada kata yang sedang aktif.</li>
+            <li><strong>✓ Cek Kata / Cek Semua:</strong> Menandai huruf salah dengan warna merah agar mudah diperbaiki.</li>
+            <li><strong>Cek Instan:</strong> Mengaktifkan validasi otomatis langsung setiap kali kamu mengetik satu huruf.</li>
+          </ul>
+        </div>
+        <div class="help-block">
+          <h3>Pintasan Keyboard</h3>
+          <div class="shortcut-grid">
+            <div><kbd>A</kbd> – <kbd>Z</kbd><span>Isi huruf &amp; lompat otomatis</span></div>
+            <div><kbd>Backspace</kbd><span>Hapus huruf &amp; mundur</span></div>
+            <div><kbd>Spasi</kbd> / <kbd>Tab</kbd><span>Tukar arah Mendatar / Menurun</span></div>
+            <div><kbd>Enter</kbd><span>Pindah ke soal berikutnya</span></div>
+            <div><kbd>← ↑ ↓ →</kbd><span>Navigasi antar kotak di papan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Action (Reset / Reveal) -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="modal-confirm-title">Konfirmasi</h2>
+        <button type="button" class="modal-close" data-close="modal-confirm" aria-label="Tutup">&times;</button>
+      </div>
+      <p id="modal-confirm-msg" class="modal-desc"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close="modal-confirm">Batal</button>
+        <button type="button" id="btn-confirm-yes" class="btn-danger">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Victory -->
+  <div id="modal-win" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-win-title">
+    <div class="modal-card modal-win">
+      <div class="win-stars" id="win-stars">★★★</div>
+      <h2 id="modal-win-title">Selamat! Papan Selesai!</h2>
+      <p id="win-subtitle" class="modal-desc">Semua 10 soal Mendatar &amp; 10 soal Menurun berhasil diselesaikan.</p>
+      <div class="win-stats-grid">
+        <div class="win-stat">
+          <span class="win-stat-label">Waktu</span>
+          <strong id="win-time" class="mono">00:00</strong>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-label">Skor Akhir</span>
+          <strong id="win-score" class="mono">0</strong>
+        </div>
+        <div class="win-stat">
+          <span class="win-stat-label">Hint Dipakai</span>
+          <strong id="win-hints" class="mono">0</strong>
+        </div>
+      </div>
+      <div class="modal-footer win-actions">
+        <button type="button" id="btn-win-themes" class="btn-secondary">Pilih Tema Lain</button>
+        <button type="button" id="btn-win-replay" class="btn-secondary">Ulangi Paket</button>
+        <button type="button" id="btn-win-next-set" class="btn-primary">Paket Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Time Up -->
+  <div id="modal-timeout" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="modal-timeout-title">
+    <div class="modal-card modal-sm modal-alert-card">
+      <div class="alert-modal-icon" aria-hidden="true">⏱️</div>
+      <h2 id="modal-timeout-title">Waktu Habis!</h2>
+      <p id="modal-timeout-msg" class="modal-desc"></p>
+      <div class="modal-footer win-actions">
+        <button type="button" id="btn-timeout-reveal" class="btn-secondary">Lihat Solusi</button>
+        <button type="button" id="btn-timeout-replay" class="btn-primary">Main Ulang (15:00)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Wrong Answer Alert -->
+  <div id="modal-alert" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="modal-alert-title">
+    <div class="modal-card modal-sm modal-alert-card">
+      <div class="alert-modal-icon" aria-hidden="true">⚠️</div>
+      <h2 id="modal-alert-title">Jawaban Salah!</h2>
+      <p id="modal-alert-msg" class="modal-desc"></p>
+      <div class="modal-footer alert-modal-actions">
+        <button type="button" id="btn-alert-ok" class="btn-danger">Periksa Kembali</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/puzzles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
